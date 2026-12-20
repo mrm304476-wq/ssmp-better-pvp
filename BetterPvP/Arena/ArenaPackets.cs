@@ -1,7 +1,7 @@
 using System.Collections.Generic;
 using SSMP.Networking.Packet;
 
-namespace SnappyPvP.Arena;
+namespace BetterPvP.Arena;
 
 public enum ArenaPacketId : byte { State, Knockout, Hello, Tools, DirectHit }
 

@@ -6,9 +6,9 @@
     <LangVersion>latest</LangVersion>
   </PropertyGroup>
   <ItemGroup>
-    <Compile Include="../SnappyPvP/Arena/ArenaMatch.cs" />
-    <Compile Include="../SnappyPvP/Arena/ArenaPackets.cs" />
-    <Compile Include="../SnappyPvP/ToolPackets.cs" />
+    <Compile Include="../BetterPvP/Arena/ArenaMatch.cs" />
+    <Compile Include="../BetterPvP/Arena/ArenaPackets.cs" />
+    <Compile Include="../BetterPvP/ToolPackets.cs" />
     <Reference Include="$(HOME)/.local/share/Steam/steamapps/common/Hollow Knight Silksong/BepInEx/plugins/SSMP/SSMP.dll" />
   </ItemGroup>
 </Project>

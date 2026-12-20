@@ -2,7 +2,7 @@ using GlobalEnums;
 using System.Linq;
 using UnityEngine;
 
-namespace SnappyPvP.Arena;
+namespace BetterPvP.Arena;
 
 // This player's side of a match: knockouts instead of deaths, round starts, the countdown and waiting at the bench.
 public static class ArenaPlayer {

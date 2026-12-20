@@ -3,7 +3,7 @@ using GlobalEnums;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
-namespace SnappyPvP.Arena;
+namespace BetterPvP.Arena;
 
 // Turns Swift's room into the arena on this player's game, and puts it back exactly as it was.
 // Only active states change; nothing is saved, so the next visit is a normal room.
@@ -118,7 +118,7 @@ public static class ArenaRoom {
         Walls.Clear();
         if (!on) return;
         foreach (var x in new[] { MiddleLeftWall, MiddleRightWall }) {
-            var wall = new GameObject("Snappy PvP Arena Wall") { layer = (int) PhysLayers.TERRAIN };
+            var wall = new GameObject("Better PvP Arena Wall") { layer = (int) PhysLayers.TERRAIN };
             wall.transform.position = new Vector3(x, 30f, 0f);
             wall.AddComponent<BoxCollider2D>().size = new Vector2(1f, 60f);
             Walls.Add(wall);

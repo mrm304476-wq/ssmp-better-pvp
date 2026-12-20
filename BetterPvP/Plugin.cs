@@ -8,14 +8,15 @@ using HarmonyLib;
 using SSMP.Util;
 using UnityEngine;
 
-namespace SnappyPvP;
+namespace BetterPvP;
 
 // Makes hits from other SSMP players light and fast; hits from enemies stay vanilla.
-[BepInPlugin("snappypvp", "Snappy PvP", Version)]
+[BepInPlugin("betterpvp", "Better PvP", Version)]
 [BepInDependency("ssmp")]
+[BepInIncompatibility("snappypvp")] // the old name: both at once would patch everything twice
 public class Plugin : BaseUnityPlugin {
     // Also the SSMP addon version: everyone in a lobby needs the same one, so bump it when the arena messages change.
-    public const string Version = "1.3.1";
+    public const string Version = "1.4.0";
     internal static ConfigEntry<bool> Enabled = null!;
     internal static ConfigEntry<bool> HitFreeze = null!;
     internal static ConfigEntry<float> Knockback = null!;
@@ -48,28 +49,28 @@ public class Plugin : BaseUnityPlugin {
         var testDummy = Config.Bind("Testing", "Test Dummy", false, "While hosting or connected, put a sparring dummy in Bone Bottom. Only you can see it.");
 
         Harmony.CreateAndPatchAll(typeof(HeroPatches));
-        RemoteFlash.Patch(new Harmony("snappypvp.remote"));
+        RemoteFlash.Patch(new Harmony("betterpvp.remote"));
         try {
-            PlayerBody.Patch(new Harmony("snappypvp.body"));
+            PlayerBody.Patch(new Harmony("betterpvp.body"));
         } catch (Exception e) {
             Logger.LogError($"Player bodies are off, so harpoon and sprint launches won't work on players: {e}");
         }
         try {
-            ClashBox.Patch(new Harmony("snappypvp.clash"));
+            ClashBox.Patch(new Harmony("betterpvp.clash"));
         } catch (Exception e) {
             Logger.LogError($"Parries are off: {e}");
         }
-        Logger.LogInfo("Snappy PvP loaded");
+        Logger.LogInfo("Better PvP loaded");
 
         try {
-            ToolSync.Patch(new Harmony("snappypvp.tools"));
+            ToolSync.Patch(new Harmony("betterpvp.tools"));
         } catch (Exception e) {
             Logger.LogError($"Tool sync is off: {e}");
         }
         try {
             var bind = typeof(SSMP.Util.EffectOwnerComponent).Assembly.GetType("SSMP.Animation.Effects.BindBurst");
             var witch = AccessTools.Method(bind, "SetWitchDamagers") ?? throw new MissingMethodException("BindBurst", "SetWitchDamagers");
-            new Harmony("snappypvp.balance").Patch(witch, postfix: new HarmonyMethod(typeof(Balance), nameof(Balance.WitchHeal)));
+            new Harmony("betterpvp.balance").Patch(witch, postfix: new HarmonyMethod(typeof(Balance), nameof(Balance.WitchHeal)));
         } catch (Exception e) {
             Logger.LogError($"Witch heal balance is off: {e}");
         }
@@ -182,7 +183,7 @@ internal static class WhitePuff {
     internal static GameObject Prefab => _prefab ? _prefab! : _prefab = Build();
 
     private static GameObject Build() {
-        var go = new GameObject("SnappyPvP White Puff");
+        var go = new GameObject("BetterPvP White Puff");
         go.SetActive(false);
         UnityEngine.Object.DontDestroyOnLoad(go);
 
@@ -287,7 +288,7 @@ internal static class RemoteFlash {
         _getPlayerObject = _playerManagerField == null ? null : AccessTools.Method(_playerManagerField.FieldType, "GetPlayerObject");
 
         if (target == null || clipEnum == null || _getPlayerObject == null) {
-            BepInEx.Logging.Logger.CreateLogSource("Snappy PvP").LogWarning("SSMP internals changed, remote white flash is off");
+            BepInEx.Logging.Logger.CreateLogSource("Better PvP").LogWarning("SSMP internals changed, remote white flash is off");
             return;
         }
 

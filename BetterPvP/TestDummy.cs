@@ -10,7 +10,7 @@ using SSMP.Util;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
-namespace SnappyPvP;
+namespace BetterPvP;
 
 // A fake SSMP player in Bone Bottom for testing hits alone. It only exists on this machine.
 internal class TestDummy : MonoBehaviour {

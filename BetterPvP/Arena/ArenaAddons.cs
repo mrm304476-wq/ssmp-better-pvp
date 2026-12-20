@@ -8,7 +8,7 @@ using SSMP.Api.Server;
 using SSMP.Api.Server.Networking;
 using UnityEngine;
 
-namespace SnappyPvP.Arena;
+namespace BetterPvP.Arena;
 
 // The host's arena settings. Plugin binds these to the config (Task 7); the server sends them to everyone.
 public static class ArenaSettings {
@@ -72,7 +72,7 @@ public class ArenaServerAddon : ServerAddon {
     public ArenaServerAddon() => Instance = this;
 
     public override uint ApiVersion => 1;
-    protected override string Name => "SnappyPvP";
+    protected override string Name => "BetterPvP";
     protected override string Version => Plugin.Version;
     public override bool NeedsNetwork => true;
 
@@ -230,7 +230,7 @@ public class ArenaClientAddon : ClientAddon {
     public ArenaClientAddon() => Instance = this;
 
     public override uint ApiVersion => 1;
-    protected override string Name => "SnappyPvP";
+    protected override string Name => "BetterPvP";
     protected override string Version => Plugin.Version;
     public override bool NeedsNetwork => true;
 

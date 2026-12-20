@@ -1,4 +1,4 @@
-Snappy PvP
+Better PvP
 An add-on for SSMP (the Hollow Knight: Silksong multiplayer mod) that makes PvP fast and readable.
 
 Status: early. Parts have been played with friends; the newest features (tool syncing, Clawline
@@ -15,19 +15,20 @@ What it does
   into an arena with rounds, a scoreboard or free fight.
 
 Install
-  Needs BepInEx and SSMP 0.3.2. Put SnappyPvP.dll in BepInEx/plugins/SnappyPvP.
-  Everyone in a lobby needs the same version of SnappyPvP.
+  Needs BepInEx and SSMP 0.3.2. Put BetterPvP.dll in BepInEx/plugins/BetterPvP.
+  Used it when it was called Snappy PvP? Delete the BepInEx/plugins/SnappyPvP folder.
+  Everyone in a lobby needs the same version of BetterPvP.
   Host a game, then type /set pvp true in chat (Y).
 
 Settings
-  BepInEx/config/snappypvp.cfg (created after the first launch). The host's hit settings and arena
+  BepInEx/config/betterpvp.cfg (created after the first launch). The host's hit settings and arena
   settings apply to everyone. Test Dummy under [Testing] adds a sparring dummy in Bone Bottom.
 
 Build
   Needs the .NET 10 SDK, the game, and SSMP installed in the game's plugins folder.
-  cd SnappyPvP && dotnet build -c Release
+  cd BetterPvP && dotnet build -c Release
   If the game is not in the default Linux Steam folder, add -p:GameDir="path to the game".
-  The build also copies the dll into the game. Tests: dotnet run --project SnappyPvP.Tests
+  The build also copies the dll into the game. Tests: dotnet run --project BetterPvP.Tests
 
 Credits
   SSMP is by Extremelyd1: https://github.com/Extremelyd1/SSMP

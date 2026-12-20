@@ -4,12 +4,12 @@ using GlobalSettings;
 using HarmonyLib;
 using UnityEngine;
 
-namespace SnappyPvP;
+namespace BetterPvP;
 
 // Lets your needle parry other players' attacks and tools, with the game's own clash sound and spark.
 // Your needle's clash part only touches enemy attacks, so each player attack gets an enemy-attack box that follows it.
 internal class ClashBox : MonoBehaviour {
-    private const string BoxName = "Snappy PvP Clash";
+    private const string BoxName = "Better PvP Clash";
     private Collider2D _source = null!;
     private DamageHero _damage = null!;
     private BoxCollider2D _box = null!;

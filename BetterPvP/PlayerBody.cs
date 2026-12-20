@@ -4,12 +4,12 @@ using GlobalEnums;
 using HarmonyLib;
 using UnityEngine;
 
-namespace SnappyPvP;
+namespace BetterPvP;
 
 // An invisible enemy-layer body on every other player, so your game treats hitting them like hitting an enemy:
 // harpoon latches, pogo, sprint-attack launches, Witch heal, Claw Mirror. Damage is still decided by SSMP on their side.
 internal class PlayerBody : MonoBehaviour, IHitResponder {
-    private const string BodyName = "Snappy PvP Body";
+    private const string BodyName = "Better PvP Body";
 
     public bool HitOncePerAttack => true;
 

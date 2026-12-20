@@ -2,7 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 
-namespace SnappyPvP.Arena;
+namespace BetterPvP.Arena;
 
 public enum MatchStyle : byte { Rounds, Free }
 

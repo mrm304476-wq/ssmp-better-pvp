@@ -1,7 +1,7 @@
 using System.Collections.Generic;
 using SSMP.Networking.Packet;
 
-namespace SnappyPvP;
+namespace BetterPvP;
 
 // One live damaging tool object: which object it is, which part of it hurts, and where it is.
 public struct ToolObject {

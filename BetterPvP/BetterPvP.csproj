@@ -28,6 +28,6 @@
   </ItemGroup>
 
   <Target Name="Install" AfterTargets="Build">
-    <Copy SourceFiles="$(TargetPath)" DestinationFolder="$(GameDir)/BepInEx/plugins/SnappyPvP" />
+    <Copy SourceFiles="$(TargetPath)" DestinationFolder="$(GameDir)/BepInEx/plugins/BetterPvP" />
   </Target>
 </Project>

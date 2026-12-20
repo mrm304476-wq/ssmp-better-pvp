@@ -4,7 +4,7 @@ using System.Linq;
 using HarmonyLib;
 using UnityEngine;
 
-namespace SnappyPvP;
+namespace BetterPvP;
 
 // SSMP only sends pins, tacks and a few effects. This mirrors the other damaging tools: your game reports where
 // each one is, and other players' games show a copy that can hurt them and be parried.
@@ -117,10 +117,10 @@ internal static class ToolSync {
             if (Missing.Add(o.Root)) Plugin.Log.LogWarning($"Tool sync: {o.Root} isn't loaded on this game, it can't be shown");
             return null;
         }
-        var holder = new GameObject("Snappy PvP Tool Holder");
+        var holder = new GameObject("Better PvP Tool Holder");
         holder.SetActive(false); // nothing wakes up while we strip it
         var copy = UnityEngine.Object.Instantiate(template!.gameObject, holder.transform);
-        copy.name = "Snappy PvP Tool " + o.Root;
+        copy.name = "Better PvP Tool " + o.Root;
         // Several passes, because a script another one requires can't go first.
         for (var pass = 0; pass < 3; pass++) {
             foreach (var script in copy.GetComponentsInChildren<MonoBehaviour>(true)) {
@@ -161,7 +161,7 @@ internal static class ToolSync {
     // The top of the tool's own object: stops below the hero for attacks that are attached to it.
     private static Transform RootOf(Transform t) {
         while (t.parent && !t.parent.GetComponent<HeroController>() && !t.parent.GetComponent<ObjectPool>()
-               && !t.parent.name.StartsWith("Snappy PvP Tool Holder")) t = t.parent;
+               && !t.parent.name.StartsWith("Better PvP Tool Holder")) t = t.parent;
         return t;
     }
 

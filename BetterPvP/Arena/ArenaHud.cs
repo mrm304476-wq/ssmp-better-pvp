@@ -2,7 +2,7 @@ using System.Linq;
 using TMPro;
 using UnityEngine;
 
-namespace SnappyPvP.Arena;
+namespace BetterPvP.Arena;
 
 // Scoreboard in the top right corner and a line of text in the middle of the screen, in the game's own font.
 public static class ArenaHud {
@@ -31,7 +31,7 @@ public static class ArenaHud {
 
     private static bool Ensure() {
         if (_scores && _centre) return true;
-        var canvasGo = new GameObject("Snappy PvP Arena HUD");
+        var canvasGo = new GameObject("Better PvP Arena HUD");
         Object.DontDestroyOnLoad(canvasGo);
         var canvas = canvasGo.AddComponent<Canvas>();
         canvas.renderMode = RenderMode.ScreenSpaceOverlay;

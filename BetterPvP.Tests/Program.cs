@@ -1,6 +1,6 @@
-using SnappyPvP;
+using BetterPvP;
 using System;
-using SnappyPvP.Arena;
+using BetterPvP.Arena;
 
 var failed = 0;
 void Check(string name, bool ok) { Console.WriteLine($"{(ok ? "PASS" : "FAIL")} {name}"); if (!ok) failed++; }

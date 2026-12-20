@@ -2,7 +2,7 @@ using System;
 using HarmonyLib;
 using UnityEngine;
 
-namespace SnappyPvP.Arena;
+namespace BetterPvP.Arena;
 
 // After the host finishes talking to Swift, the game's own yes/no box offers to open the arena.
 // Hooked on NPCControlBase.EndedDialogue, which fires once the talk animation has finished.
