@@ -3,6 +3,7 @@
     <TargetFramework>netstandard2.1</TargetFramework>
     <LangVersion>latest</LangVersion>
     <Nullable>enable</Nullable>
+    <DebugType>none</DebugType> <!-- keeps the builder's folder paths out of the dll -->
     <GameDir Condition="'$(GameDir)' == ''">$(HOME)/.local/share/Steam/steamapps/common/Hollow Knight Silksong</GameDir>
     <Managed>$(GameDir)/Hollow Knight Silksong_Data/Managed</Managed>
   </PropertyGroup>
