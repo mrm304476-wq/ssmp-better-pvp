@@ -1,0 +1,14 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <LangVersion>latest</LangVersion>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="../SnappyPvP/Arena/ArenaMatch.cs" />
+    <Compile Include="../SnappyPvP/Arena/ArenaPackets.cs" />
+    <Compile Include="../SnappyPvP/ToolPackets.cs" />
+    <Reference Include="$(HOME)/.local/share/Steam/steamapps/common/Hollow Knight Silksong/BepInEx/plugins/SSMP/SSMP.dll" />
+  </ItemGroup>
+</Project>
